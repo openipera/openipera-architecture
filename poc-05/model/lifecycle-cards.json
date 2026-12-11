@@ -1,0 +1,98 @@
+[
+  {
+    "lc_id": "lc-provision-windows-vm"
+  },
+  {
+    "lc_id": "lc-provision-linux-vm"
+  },
+  {
+    "lc_id": "lc-add-compute-resources"
+  },
+  {
+    "lc_id": "lc-remove-compute-resources"
+  },
+  {
+    "lc_id": "lc-expand-storage"
+  },
+  {
+    "lc_id": "lc-decommission-vm"
+  },
+  {
+    "lc_id": "lc-compute"
+  },
+  {
+    "lc_id": "lc-virtual-machine"
+  },
+  {
+    "lc_id": "lc-an-vcpu"
+  },
+  {
+    "lc_id": "lc-an-vmemory"
+  },
+  {
+    "lc_id": "lc-destination"
+  },
+  {
+    "lc_id": "lc-create-vm"
+  },
+  {
+    "lc_id": "lc-delete-vm"
+  },
+  {
+    "lc_id": "lc-special-services"
+  },
+  {
+    "lc_id": "lc-storage"
+  },
+  {
+    "lc_id": "lc-vstorage"
+  },
+  {
+    "lc_id": "lc-virtual-volume"
+  },
+  {
+    "lc_id": "lc-volume-size"
+  },
+  {
+    "lc_id": "lc-volume-type"
+  },
+  {
+    "lc_id": "lc-network"
+  },
+  {
+    "lc_id": "lc-vnetwork"
+  },
+  {
+    "lc_id": "lc-operating-system"
+  },
+  {
+    "lc_id": "lc-windows"
+  },
+  {
+    "lc_id": "lc-linux"
+  },
+  {
+    "lc_id": "lc-dns"
+  },
+  {
+    "lc_id": "lc-an-create-a-record"
+  },
+  {
+    "lc_id": "lc-an-delete-a-record"
+  },
+  {
+    "lc_id": "lc-an-create-cname-record"
+  },
+  {
+    "lc_id": "lc-an-delete-cname-record"
+  },
+  {
+    "lc_id": "lc-ipam"
+  },
+  {
+    "lc_id": "lc-an-allocate-ipv4-address"
+  },
+  {
+    "lc_id": "lc-an-release-ipv4-address"
+  }
+]

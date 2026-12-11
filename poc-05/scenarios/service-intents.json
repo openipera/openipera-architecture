@@ -1,0 +1,32 @@
+[
+  {
+    "intent_id": "T01",
+    "service_node_id": "provision-windows-vm",
+    "goal": "Build a Windows VM."
+  },
+  {
+    "intent_id": "T02",
+    "service_node_id": "provision-linux-vm",
+    "goal": "Build a Linux VM."
+  },
+  {
+    "intent_id": "T03",
+    "service_node_id": "add-compute-resources",
+    "goal": "Add CPU and memory resources to a VM."
+  },
+  {
+    "intent_id": "T04",
+    "service_node_id": "remove-compute-resources",
+    "goal": "Remove CPU and memory resources from a VM."
+  },
+  {
+    "intent_id": "T05",
+    "service_node_id": "expand-storage",
+    "goal": "Expand storage for a VM."
+  },
+  {
+    "intent_id": "T06",
+    "service_node_id": "decommission-vm",
+    "goal": "Decommission a VM."
+  }
+]

@@ -1,0 +1,278 @@
+{
+  "nodes": [
+    {
+      "node_id": "provision-windows-vm",
+      "name": "Provision Windows VM",
+      "node_type": "service",
+      "lc_id": "lc-provision-windows-vm"
+    },
+    {
+      "node_id": "provision-linux-vm",
+      "name": "Provision Linux VM",
+      "node_type": "service",
+      "lc_id": "lc-provision-linux-vm"
+    },
+    {
+      "node_id": "add-compute-resources",
+      "name": "Add Compute Resources",
+      "node_type": "service",
+      "lc_id": "lc-add-compute-resources"
+    },
+    {
+      "node_id": "remove-compute-resources",
+      "name": "Remove Compute Resources",
+      "node_type": "service",
+      "lc_id": "lc-remove-compute-resources"
+    },
+    {
+      "node_id": "expand-storage",
+      "name": "Expand Storage",
+      "node_type": "service",
+      "lc_id": "lc-expand-storage"
+    },
+    {
+      "node_id": "decommission-vm",
+      "name": "Decommission VM",
+      "node_type": "service",
+      "lc_id": "lc-decommission-vm"
+    },
+    {
+      "node_id": "compute",
+      "name": "Compute",
+      "node_type": "service",
+      "lc_id": "lc-compute"
+    },
+    {
+      "node_id": "virtual-machine",
+      "name": "Virtual Machine",
+      "node_type": "service",
+      "lc_id": "lc-virtual-machine"
+    },
+    {
+      "node_id": "an-vcpu",
+      "name": "vCPU",
+      "node_type": "atomic",
+      "lc_id": "lc-an-vcpu"
+    },
+    {
+      "node_id": "an-vmemory",
+      "name": "vMemory",
+      "node_type": "atomic",
+      "lc_id": "lc-an-vmemory"
+    },
+    {
+      "node_id": "destination",
+      "name": "Destination",
+      "node_type": "service",
+      "lc_id": "lc-destination"
+    },
+    {
+      "node_id": "create-vm",
+      "name": "Create VM",
+      "node_type": "service",
+      "lc_id": "lc-create-vm"
+    },
+    {
+      "node_id": "delete-vm",
+      "name": "Delete VM",
+      "node_type": "service",
+      "lc_id": "lc-delete-vm"
+    },
+    {
+      "node_id": "special-services",
+      "name": "Special Services",
+      "node_type": "service",
+      "lc_id": "lc-special-services"
+    },
+    {
+      "node_id": "storage",
+      "name": "Storage",
+      "node_type": "service",
+      "lc_id": "lc-storage"
+    },
+    {
+      "node_id": "vstorage",
+      "name": "vStorage",
+      "node_type": "service",
+      "lc_id": "lc-vstorage"
+    },
+    {
+      "node_id": "virtual-volume",
+      "name": "Virtual Volume",
+      "node_type": "service",
+      "lc_id": "lc-virtual-volume"
+    },
+    {
+      "node_id": "volume-size",
+      "name": "Volume Size",
+      "node_type": "service",
+      "lc_id": "lc-volume-size"
+    },
+    {
+      "node_id": "volume-type",
+      "name": "Volume Type",
+      "node_type": "service",
+      "lc_id": "lc-volume-type"
+    },
+    {
+      "node_id": "network",
+      "name": "Network",
+      "node_type": "service",
+      "lc_id": "lc-network"
+    },
+    {
+      "node_id": "vnetwork",
+      "name": "vNetwork",
+      "node_type": "service",
+      "lc_id": "lc-vnetwork"
+    },
+    {
+      "node_id": "operating-system",
+      "name": "Operating System",
+      "node_type": "service",
+      "lc_id": "lc-operating-system"
+    },
+    {
+      "node_id": "windows",
+      "name": "Windows",
+      "node_type": "service",
+      "lc_id": "lc-windows"
+    },
+    {
+      "node_id": "linux",
+      "name": "Linux",
+      "node_type": "service",
+      "lc_id": "lc-linux"
+    },
+    {
+      "node_id": "dns",
+      "name": "DNS",
+      "node_type": "service",
+      "lc_id": "lc-dns"
+    },
+    {
+      "node_id": "an-create-a-record",
+      "name": "Create A Record",
+      "node_type": "atomic",
+      "lc_id": "lc-an-create-a-record"
+    },
+    {
+      "node_id": "an-delete-a-record",
+      "name": "Delete A Record",
+      "node_type": "atomic",
+      "lc_id": "lc-an-delete-a-record"
+    },
+    {
+      "node_id": "an-create-cname-record",
+      "name": "Create CNAME Record",
+      "node_type": "atomic",
+      "lc_id": "lc-an-create-cname-record"
+    },
+    {
+      "node_id": "an-delete-cname-record",
+      "name": "Delete CNAME Record",
+      "node_type": "atomic",
+      "lc_id": "lc-an-delete-cname-record"
+    },
+    {
+      "node_id": "ipam",
+      "name": "IPAM",
+      "node_type": "service",
+      "lc_id": "lc-ipam"
+    },
+    {
+      "node_id": "an-allocate-ipv4-address",
+      "name": "Allocate IPv4 Address",
+      "node_type": "atomic",
+      "lc_id": "lc-an-allocate-ipv4-address"
+    },
+    {
+      "node_id": "an-release-ipv4-address",
+      "name": "Release IPv4 Address",
+      "node_type": "atomic",
+      "lc_id": "lc-an-release-ipv4-address"
+    }
+  ],
+  "decomposition": [
+    [
+      "compute",
+      "virtual-machine"
+    ],
+    [
+      "virtual-machine",
+      "an-vcpu"
+    ],
+    [
+      "virtual-machine",
+      "an-vmemory"
+    ],
+    [
+      "virtual-machine",
+      "destination"
+    ],
+    [
+      "compute",
+      "create-vm"
+    ],
+    [
+      "compute",
+      "delete-vm"
+    ],
+    [
+      "compute",
+      "special-services"
+    ],
+    [
+      "storage",
+      "vstorage"
+    ],
+    [
+      "vstorage",
+      "virtual-volume"
+    ],
+    [
+      "virtual-volume",
+      "volume-size"
+    ],
+    [
+      "virtual-volume",
+      "volume-type"
+    ],
+    [
+      "network",
+      "vnetwork"
+    ],
+    [
+      "operating-system",
+      "windows"
+    ],
+    [
+      "operating-system",
+      "linux"
+    ],
+    [
+      "dns",
+      "an-create-a-record"
+    ],
+    [
+      "dns",
+      "an-delete-a-record"
+    ],
+    [
+      "dns",
+      "an-create-cname-record"
+    ],
+    [
+      "dns",
+      "an-delete-cname-record"
+    ],
+    [
+      "ipam",
+      "an-allocate-ipv4-address"
+    ],
+    [
+      "ipam",
+      "an-release-ipv4-address"
+    ]
+  ]
+}
