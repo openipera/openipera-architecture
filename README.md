@@ -156,6 +156,8 @@ Read the [documentation on openipera.io](https://openipera.io/documentation.html
 - [08 — OpenIPERA Implementation Registry](docs/documentation/08_OPENIPERA_IMPLEMENTATION_REGISTRY.md)
 - [09 — Approved OpenIPERA ASCII Art](docs/documentation/09_APPROVED_OPENIPERA_ASCII_ART.md)
 
+- [10 — Service Model Advisor (aspirational)](docs/documentation/10_IPERA_SERVICE_MODEL_ADVISOR.md)
+
 The [Proof-of-Concept Historical Retrospective](docs/documentation/POC_HISTORICAL_RETROSPECTIVE.md) is separate from the numbered sequence.
 
 The demonstration and experiments test the architecture; they do not define it.
