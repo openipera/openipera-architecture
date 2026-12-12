@@ -12,7 +12,7 @@ This document defines the Minimum Viable Service Model (MVM) required to represe
 
 The objective is not to define a complete enterprise service ontology. The objective is to establish the minimum architectural constructs necessary to:
 
-1. Describe how a service decomposes.
+1. Describe how a service may be decomposed and capture its semantic meaning.
 2. Describe what other services are required to realize it.
 3. Identify where service-model resolution terminates and automation begins.
 4. Validate the model independently of any orchestration platform.
@@ -22,7 +22,7 @@ The central principle is:
 
 > **Model what is true about the service. Derive what must happen from that truth.**
 
-The Service Model describes the structure and relationships of services. Lifecycle Cards define their operational obligations.
+The Service Model captures the semantic meaning, structure, and relationships of services. Lifecycle Cards define their operational obligations.
 
 The compiled Service Object Graph represents the obligations necessary to fully operationalize a requested service. It is not an executable workflow.
 
@@ -34,7 +34,7 @@ The Minimum Viable Service Model distinguishes two independently authored relati
 
 | Source | Relationship | Meaning |
 |---|---|---|
-| Service Model DAG edge | **decomposes into** | Defines the structural decomposition of a service. |
+| Service Model DAG edge | **decomposes into** | Defines the structural decomposition of a service, enriching the representation of its semantic meaning. |
 | Lifecycle Card service dependency | **depends upon service** | Declares another service required to fulfill the node's obligations. |
 
 The SMV validates the consistency of these independently authored assertions. The compiler consumes the validated model and produces the Service Object Graph (SOG) for a particular realization.
@@ -47,11 +47,17 @@ Neither authored relationship prescribes execution sequencing.
 
 ## 3. Service Model DAG
 
-The Service Model DAG (SM-DAG) is the persistent architectural decomposition of a service.
+The Service Model DAG (SM-DAG) is the persistent architectural representation of captured enterprise service knowledge. It captures the semantic meaning of services and provides a mechanism for expressing the decomposition of higher-level services into subordinate service capabilities. Service decomposition enriches the enterprise's captured operational knowledge but is not an architectural requirement for every Service Node. The realization requirements applicable to a desired service outcome are explicitly declared through Lifecycle Cards.
+
+Service decomposition serves both an engineering and a knowledge-capture purpose. It facilitates the identification of reusable, atomic service capabilities while enriching the representation of enterprise operational knowledge. Although decomposition may guide the development of atomic automation, it does not prescribe the realization of a particular service outcome.
+
+The SM-DAG serves both service consumption and service engineering. It accommodates the abstractions appropriate to service consumers while preserving the functional decomposition and semantic richness necessary for IT Operations to understand, engineer, automate, and maintain those services. These perspectives coexist within a common authoritative Service Model rather than being maintained as disconnected representations of enterprise services.
+
+**Decomposition is an expression of semantic meaning, not a prescription for realization.**
 
 It answers:
 
-> **What does this service decompose into?**
+> **What does this service mean, and how might it be decomposed?**
 
 An SM-DAG edge means only:
 
@@ -108,9 +114,19 @@ service
 atomic
 ```
 
-A **Service Node** may decompose into additional service-model constructs.
+A **Service Node** MAY decompose into additional service-model constructs but MUST NOT have a direct automation binding.
 
-An **Atomic Node** is a terminal service-model construct with no further service decomposition. Its companion Lifecycle Card declares the binding to an external atomic automation capability.
+An **Atomic Node** represents a functionally atomic capability. It MUST NOT have further structural decomposition and MUST have a governed automation binding through its companion Lifecycle Card. Atomicity is established through functional analysis, not by the absence of decomposition or the existence of automation code.
+
+**All Atomic Nodes are structurally terminal nodes, but not all structurally terminal nodes are Atomic Nodes.**
+
+| Property | Service Node (SN) | Atomic Node (AN) |
+|---|---|---|
+| Structural decomposition | MAY | MUST NOT |
+| LC-declared service dependencies | MAY | MAY |
+| Direct automation binding | MUST NOT | MUST |
+| Independent callability | MAY | MUST NOT |
+| Companion Lifecycle Card | MUST | MUST |
 
 Every SM-DAG node also contains a unique `lc_id` identifying its companion Lifecycle Card.
 
@@ -232,7 +248,7 @@ The `node_id` provides an independent assertion of which SM-DAG node the card de
 
 `service_dependencies` may be populated on LCs for either Service Nodes or Atomic Nodes and may reference any valid service-model node, including Atomic Nodes. It records the responsible service owner or SME's independent assertion of what modeled services are required for realization. A service dependency does not constitute SM-DAG decomposition: an Atomic Node remains terminal in the decomposition hierarchy even when its LC declares dependencies on other modeled services. The SMV validates these relationships independently.
 
-Service decompositions are authored by their responsible service owners or Domain SMEs, subject to the acceptance and authoritative-state governance of the applicable catalog. Companion LC objects are instantiated atomically with their SM-DAG nodes; realization assertions within those LCs are independently authored by the responsible SMEs. A dependency that matches direct or transitive decomposition may be intentional corroboration, not redundant data.
+Service decompositions are authored by their responsible service owners or Domain SMEs, subject to the acceptance and authoritative-state governance of the applicable catalog. Companion LC objects are instantiated atomically with their SM-DAG nodes; realization assertions within those LCs are independently authored by the responsible SMEs. Structural decomposition and LC-declared dependencies represent complementary but independently authored service knowledge.
 
 `automation_name` provides the human-readable name of automation associated with an Atomic Node.
 
@@ -254,7 +270,7 @@ automation_name = populated
 automation_id   = populated UUID
 ```
 
-For a non-atomic Service Node, automation binding is absent. For an Atomic Node, further SM-DAG decomposition terminates and the automation binding is required. Either node type may declare service dependencies in its LC; dependency resolution and automation binding are not mutually exclusive. An LC may also declare lifecycle obligations independently of decomposition and dependencies.
+For a Service Node, a direct automation binding MUST NOT be present. For an Atomic Node, further SM-DAG decomposition terminates and the automation binding is required. Either node type may declare service dependencies in its LC; dependency resolution and automation binding are not mutually exclusive. An LC may also declare lifecycle obligations independently of decomposition and dependencies.
 
 LC completeness is a derived, version-specific result of successful SMV validation of all mandatory fields, assertions, and references applicable to its node type; it is not an authored completion status. A validated LC is not thereby operationally ready or proof of service realization.
 
@@ -419,9 +435,11 @@ Create VM [Allocate IP]
 
 Create VM remains under Compute, and Allocate IP remains under Network. The dependency is declared in the Create VM Lifecycle Card, not as a decomposition edge. The Compiler resolves this cross-branch dependency into the derived Service Object Graph (SOG).
 
-The SM-DAG describes decomposition.
+The SM-DAG captures the semantic meaning and functional decomposition of services.
 
-Lifecycle Cards describe service dependencies.
+Lifecycle Cards explicitly declare the service dependencies and realization obligations applicable to a desired service outcome. All LC-declared service dependencies MUST reference Service Nodes (SNs) or Atomic Nodes (ANs) within the SM-DAG.
+
+**All service dependencies MUST reference modeled service capabilities, irrespective of their method of fulfillment.** Human approval, manual intervention, and externally fulfilled services are modeled capabilities, not exceptions to dependency integrity. For example, a requirement to obtain human approval references a modeled Get Human Approval Service Node.
 
 This separation allows architectural decomposition and realization dependencies to evolve independently.
 
@@ -474,7 +492,7 @@ For example:
 
 The `automation_id` MUST resolve to an existing Automation Registry entry. The registry entry MUST reference an artifact that exists and can be resolved by the Service Model Validator.
 
-The SMV validates reference integrity and artifact existence. It does not interpret, validate, or execute the artifact's contents. Artifact suitability and operational correctness are responsibilities of subsequent realization and execution capabilities.
+The SMV MUST verify that the automation binding resolves to an existing, accessible artifact. The SMV MUST NOT inspect, interpret, evaluate, or execute the contents of that artifact. Artifact suitability and operational correctness are responsibilities of subsequent realization and execution capabilities.
 
 Conceptually:
 
@@ -603,7 +621,7 @@ automation_id: a8f21764-9e31-4e8c-91a5-3c572cb614ef
 
 is structurally consistent.
 
-An empty `service_dependencies` collection is valid for an Atomic Node but is not required; atomicity is determined by the absence of further SM-DAG decomposition, not by the absence of service dependencies.
+An empty `service_dependencies` collection is valid for an Atomic Node but is not required. Atomicity is established through functional analysis of the service capability. An Atomic Node MUST NOT have further SM-DAG decomposition but MAY declare service dependencies through its Lifecycle Card.
 
 However, structural consistency does not yet establish realizability.
 
@@ -664,8 +682,9 @@ Lifecycle Card does not describe the node that references it.
 service_dependencies:
   - nonexistent-service
 
-DENIED:
-Lifecycle Card references an unknown service.
+REQUIRES SERVICE KNOWLEDGE CAPTURE:
+Lifecycle Card references a service capability not captured in the SM-DAG.
+Validation fails for the affected realization requirements.
 ```
 
 ### Duplicate Identity
@@ -684,7 +703,7 @@ The validator is not allowed to pretend that it is right.
 
 ### Circular Service-Realization Dependency
 
-The SMV MUST detect and reject circular service-realization dependencies, including cycles arising from the combination of SM-DAG decomposition relationships and Lifecycle Card service dependencies.
+The SMV MUST independently validate the acyclicity of SM-DAG structural decomposition and LC-declared service dependencies. A cycle arising solely from the combination of these graphs does not constitute a validation failure.
 
 The SMV MUST identify the participating nodes and relationships in its validation report so the model author can locate and correct the circular reference. For example, a report may show `A → B → C → A` and identify each relationship as decomposition or service dependency.
 
@@ -881,7 +900,7 @@ decomposes into
 Provision Disk
 ```
 
-It says nothing about when Provision Disk executes.
+It says nothing about whether Provision Disk is required for a particular realization or when it executes. Such a requirement must be explicitly declared in the applicable Lifecycle Card.
 
 ---
 ## 14. Concrete Lifecycle Card Registry
@@ -923,7 +942,7 @@ The corresponding Lifecycle Cards could include:
 
 The Lifecycle Cards describe realization semantics. The GPC dependencies above are illustrative service identifiers; each must correspond to an existing node in a complete, validated service model.
 
-An empty `service_dependencies` collection means the Lifecycle Card declares no additional service dependencies; it does not negate decomposition relationships in the SM-DAG.
+An empty `service_dependencies` collection means the Lifecycle Card declares no service dependencies. It does not negate the semantic meaning or validity of structural decomposition relationships in the SM-DAG, nor does it implicitly require their realization.
 
 The SM-DAG and Lifecycle Cards together provide the authored service knowledge validated by the Service Model Validator. The Compiler uses the validated model to derive the Service Object Graph (SOG), which represents the service-realization obligations.
 
@@ -945,7 +964,7 @@ Register with CyberArk
 Register CI in CMDB
 ```
 
-An action-oriented capability is a Service Node when it has further SM-DAG decomposition, or an Atomic Node when it is terminal and has an automation binding.
+An action-oriented capability may be represented as either a Service Node or an Atomic Node, depending on its functional characteristics. A Service Node MAY have further decomposition but MUST NOT have a direct automation binding. An Atomic Node MUST NOT have further decomposition and MUST have a governed automation binding through its companion Lifecycle Card.
 
 For example:
 
@@ -983,20 +1002,24 @@ No additional `action` node type is required by the Minimum Viable Service Model
 
 The SM-DAG and Lifecycle Cards provide complementary assertions, not competing representations of the same relationships. Domain and service authors or SMEs contribute service-model decomposition, Lifecycle Card requirements, and automation knowledge under the governance of the appropriate service catalog authority (PE or IPE, as applicable).
 
-**A Lifecycle Card's association with its Service Node is established by identity. Its service dependencies need not repeat the node's SM-DAG decomposition. The SMV validates both relationships independently and evaluates their combined consistency.**
+**A Lifecycle Card's association with its Service Node is established by identity. Its service dependencies need not repeat the node's SM-DAG decomposition. The SMV validates both relationships independently.**
 
 The SMV validates at least these distinct aspects:
 
 | Validation area | SMV responsibility |
 |---|---|
 | Node/LC association | Every service-model node has exactly one corresponding Lifecycle Card, with matching identities. |
-| Decomposition integrity | SM-DAG decomposition relationships are structurally valid; Atomic Nodes have no decomposition children. |
-| Dependency integrity | LC service dependencies reference valid services and do not create circular service-realization requirements, including when combined with decomposition relationships. |
+| Decomposition integrity | SM-DAG decomposition relationships are structurally valid and independently acyclic; Atomic Nodes have no decomposition children. |
+| Dependency integrity | LC service dependencies reference modeled services and independently form an acyclic realization dependency graph. |
 | Binding integrity | Atomic Node automation references resolve through the authoritative Automation Registry to their referenced artifacts. |
 
 A decomposition child need not be repeated in the parent node's LC `service_dependencies` collection. Conversely, an LC dependency on a service in another hierarchy does not imply that the service is a decomposition child.
 
-These checks preserve independent validation without treating the absence of duplicated assertions as a discrepancy.
+The SMV validates the architectural integrity of the SM-DAG and its associated Lifecycle Cards and performs gap analysis against LC-declared service dependencies. Required service capabilities that have not been captured within the SM-DAG MUST be identified as **Requires Service Knowledge Capture**. The absence of an LC dependency referencing an existing SM-DAG capability does not constitute a validation failure.
+
+A missing required capability prevents successful validation of the affected realization requirements. This finding does not establish that the underlying operational capability or automation is absent.
+
+**Architectural validity and richness of captured service knowledge are independent characteristics of an SM-DAG.**
 
 ---
 ## 17. Service Model Validator
@@ -1005,7 +1028,7 @@ The Service Model Validator (SMV) is an independently callable, reusable OpenIPE
 
 The SMV consumes the independently authored SM-DAG and companion Lifecycle Cards. It validates node identities and types, node/LC associations, decomposition relationships, service dependencies, automation bindings, and the resolvability of referenced automation artifacts.
 
-The SMV MUST detect circular service-realization requirements, including cycles arising from the combination of SM-DAG decomposition and LC service dependencies.
+The SMV MUST independently detect cycles within structural decomposition and within LC-declared realization dependencies. Structural decomposition MUST NOT be interpreted as a realization dependency for the purpose of cycle detection.
 
 The SMV produces structured validation results identifying inconsistencies, affected nodes, relationships, and failure causes. Those results may be rendered for human review.
 
@@ -1020,7 +1043,9 @@ The SMV remains independent of the eventual orchestration platform and can serve
 
 The Service Object Graph (SOG) is a derived, request-specific representation of the obligations necessary to realize and operationalize a service.
 
-It is compiled from the validated Service Model, including SM-DAG decomposition, Lifecycle Card service dependencies, and applicable lifecycle obligations.
+The SOG is compiled from the explicitly declared service dependencies and applicable lifecycle obligations within the validated Service Model for the requested service outcome. SM-DAG structural decomposition does not implicitly establish realization obligations.
+
+The SM-DAG establishes the identity and semantic context of the service capabilities. The Lifecycle Cards establish the requirements for their realization.
 
 The SOG is not an authored service model, a persistent source of architectural truth, or an executable workflow.
 
@@ -1052,7 +1077,7 @@ INSTANTIATE COMPANION LC STUB
     ↓
 AUTHOR LC REALIZATION CONTENT
     ↓
-BIND ATOMIC NODE TO AUTOMATION, WHEN APPLICABLE
+BIND EACH ATOMIC NODE TO AUTOMATION
     ↓
 VALIDATE SERVICE MODEL (SMV)
     ↓
@@ -1065,35 +1090,19 @@ The governing semantic authoring rule is:
 
 > **Model service truth. Do not author execution order.**
 
-A model author should ask:
+| Responsibility | Governing question |
+|---|---|
+| SM-DAG author | What does this service mean, and how might it be functionally decomposed? |
+| LC author | What must be present or satisfied to realize this service? |
+| SMV | Is the captured service knowledge architecturally valid and sufficient to resolve the declared requirements? |
+| Compiler | What obligations must be satisfied to realize the requested service outcome? |
+| Orchestrator | How will those obligations be fulfilled? |
 
-```text
-What is this service made of?
-```
-
-and:
-
-```text
-What other services must exist or be realized for this service to be realized?
-```
-
-The model author should also ask:
-
-```text
-What governance, verification, evidence, and other lifecycle obligations apply to this service?
-```
-
-The model author should not ask:
-
-```text
-What step should execute next?
-```
-
-That is a derived concern.
+The model author does not prescribe which step executes next. That is a derived concern.
 
 The distinction can be summarized as:
 
-> **The SM-DAG describes service decomposition. Lifecycle Cards declare service dependencies and realization obligations. The SOG represents the complete set of obligations derived from that service knowledge for a particular request.**
+> **The SM-DAG captures the semantic meaning and functional decomposition of enterprise services. Lifecycle Cards explicitly declare the dependencies and obligations required for their realization. The SOG represents the complete set of realization obligations derived from that service knowledge for a particular request.**
 
 ---
 
@@ -1135,81 +1144,69 @@ They are not architectural prerequisites.
 
 ---
 
-## 21. Deliberate Cycle Test
+## 21. Independent Cycle Tests
 
-A useful negative test deliberately introduces a logically plausible cycle that spans SM-DAG decomposition and Lifecycle Card service dependencies.
+Acyclicity MUST be maintained independently within the structural decomposition graph and the realization dependency graph.
 
-For example:
-
-```text
-SM-DAG decomposition:
-
-General Purpose Compute
-    └── Boot VM
-          └── Validate VM
-```
+### Test 1 — Structural cycle
 
 ```text
-Lifecycle Card service dependencies (A → B means A requires B):
-
-Validate VM             → Identity
-Identity                → General Purpose Compute
+SM-DAG decomposition: A → B → C → A
+FAIL: Invalid SM-DAG
 ```
 
-Decomposition requires Validate VM to complete before General Purpose Compute can complete. The Lifecycle Cards also require Identity before Validate VM, and General Purpose Compute before Identity. Together, these relationships impose a circular realization requirement:
+### Test 2 — Realization dependency cycle
 
 ```text
-General Purpose Compute
-    requires completion of Validate VM       [decomposition]
-Validate VM
-    requires Identity                        [LC dependency]
-Identity
-    requires General Purpose Compute         [LC dependency]
+LC service dependencies (A → B means A requires B):
+A → B → C → A
+FAIL: Circular realization requirement
 ```
 
-The SMV MUST detect and reject circular realization requirements arising from decomposition, LC-declared service dependencies, or their combination.
+### Test 3 — Apparent combined cycle
 
-Validation findings MUST identify the participating nodes, the cycle path, and the relationship types involved.
+```text
+SM-DAG decomposition: A → B
+LC service dependency: B → A
+PASS: Neither graph contains a cycle (assuming all other checks pass)
+```
+
+A cycle arising solely from combining the two relationship types does not constitute a validation failure. Structural decomposition expresses semantic meaning, not a mandatory realization requirement.
+
+Validation findings MUST identify the participating nodes, the cycle path, and the relationship type involved.
 
 The SMV MUST NOT silently remove dependencies, select an arbitrary ordering, or otherwise repair the model to make it executable.
-
-This is an important architectural property:
 
 > **The model is allowed to be wrong. The validator is not allowed to pretend that it is right.**
 
 ---
-
 ## 22. Minimum Viable Model Principle
 
-The Minimum Viable Service Model preserves the knowledge required to describe a service, its decomposition, dependencies, lifecycle obligations, and atomic automation bindings. It does not prescribe an execution workflow.
+The Minimum Viable Service Model preserves the semantic meaning, functional decomposition, realization dependencies, lifecycle obligations, and atomic automation bindings of enterprise services. It does not prescribe an execution workflow.
 
 The distinction between authored service knowledge and derived realization can be summarized as:
 
 ```text
-SERVICE KNOWLEDGE
+AUTHORED SERVICE KNOWLEDGE
 
-WHAT THE SERVICE IS
-        ↓
-HOW THE SERVICE DECOMPOSES
-        ↓
-WHAT THE SERVICE DEPENDS UPON
-        ↓
-WHAT OBLIGATIONS MUST BE SATISFIED
-        ↓
-WHERE ATOMIC AUTOMATION BINDINGS EXIST
-
-
+SM-DAG                         LIFECYCLE CARDS
+What the service is            What services are required
+What the service means         What obligations must be satisfied
+How it may be decomposed       Atomic automation bindings
+             \                 /
+              \               /
+               SMV: INTEGRITY VALIDATION
+                    AND GAP ANALYSIS
+                          ↓
 DERIVED REALIZATION
-
-VALIDATE SERVICE KNOWLEDGE
-        ↓
-COMPILE SERVICE OBJECT GRAPH
-        ↓
-ORCHESTRATE SATISFACTION OF OBLIGATIONS
-        ↓
-EXECUTE REQUIRED AUTOMATION
-        ↓
-COLLECT STATE AND EVIDENCE
+                          ↓
+COMPILER: DERIVE SERVICE OBJECT GRAPH
+                          ↓
+ORCHESTRATOR: COORDINATE SATISFACTION OF OBLIGATIONS
+                          ↓
+EXECUTION CAPABILITIES: FULFILL REQUIRED OBLIGATIONS
+                          ↓
+OBSERVABILITY: COLLECT STATE AND EVIDENCE
 ```
 
 These arrows express conceptual progression, not a mandatory sequential execution workflow.
