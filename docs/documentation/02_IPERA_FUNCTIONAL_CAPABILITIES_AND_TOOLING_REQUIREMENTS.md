@@ -30,7 +30,7 @@ The diagram illustrates the functional capabilities and architectural boundaries
 
 ## Critical Architectural Distinction: Service Model ≠ Execution Model
 
-The **Service Model DAG (SM-DAG)** is authoritative service knowledge, not an orchestration workflow. It describes how services are composed and decomposed into Service Nodes (SNs) and terminal Atomic Nodes (ANs), and which services depend on others. Lifecycle Cards (LCs) and the automation registry supply the associated obligations, governance context, and executable bindings. None of these structures should be confused with a workflow authored for a particular execution engine.
+The **Service Model DAG (SM-DAG)** is authoritative service knowledge, not an orchestration workflow. It captures the semantic meaning of service capabilities represented by Service Nodes (SNs) and Atomic Nodes (ANs). Lifecycle Cards (LCs) explicitly declare realization dependencies and obligations; the automation registry supplies governed implementation references. None of these structures should be confused with a workflow authored for a particular execution engine.
 
 When a service is requested, the **Service Model Compiler**, including its Service Model Validator (SMV), validates the relevant model, resolves its dependency closure, and derives a request-specific **Service Object Graph (SOG)**. The SOG expresses what must be accomplished to operationalize the service: dependencies, obligations, service-completion milestones, ordering constraints, and allowable parallelism. It is a compiled representation of the required realization, **not an executable workflow**.
 
@@ -89,7 +89,7 @@ The following requirements apply to every IPERA implementation:
 
 The IPERA Service Model describes enterprise infrastructure services through explicit constructs and relationships. The **Service Model DAG (SM-DAG)** consists of Service Nodes (SNs), terminal Atomic Nodes (ANs), and directed structural relationships. Lifecycle Cards (LCs), Service Contracts, and automation registry entries provide associated service knowledge; they are not vertices in the SM-DAG.
 
-**The DAG is fundamental:** an upper-level Service Node depends on subordinate nodes by virtue of the directed graph itself. Structural dependencies are inherent in those edges and are not restated in Lifecycle Cards. Separately, an LC may declare dependencies on other modeled services outside its node's structural decomposition. The Service Model Compiler resolves both forms of dependency when deriving the Service Object Graph (SOG). Neither form of dependency requires a referenced service to be independently callable.
+**Decomposition is an expression of semantic meaning, not a prescription for realization.** The SM-DAG MAY express service decomposition through subordinate SNs and ANs to capture functional composition and variations of a service. Such decomposition establishes implicit structural relationships but is not required. For example, Configure vCPU may decompose into Increase vCPU and Decrease vCPU; neither operation is implicitly required for every realization. Lifecycle Cards explicitly declare the service dependencies and realization obligations applicable to the desired service outcome. The Compiler resolves those declared requirements, not implicit obligations inferred from decomposition. Referenced services need not be independently callable.
 
 ```text
                          Create VM (SN) -------- Lifecycle Card (LC)
@@ -110,10 +110,10 @@ The IPERA Service Model describes enterprise infrastructure services through exp
 
 | Construct | Definition | Architectural characteristics |
 |---|---|---|
-| **Service Model DAG (SM-DAG)** | Directed acyclic graph of service composition and structural dependencies. | Authoritative service knowledge, not an executable workflow or pipeline. |
+| **Service Model DAG (SM-DAG)** | Directed acyclic graph capturing service capabilities and their semantic relationships. | Authoritative service knowledge, not an executable workflow or pipeline. |
 | **Service Node (SN)** | A service construct that may decompose into subordinate SNs or ANs. | May be independently callable or participate only as part of another service. |
-| **Atomic Node (AN)** | Terminal service construct representing an obligation fulfilled through automation. | Last service construct before automation; has no subordinate nodes or independent service dependencies. |
-| **Lifecycle Card (LC)** | Governs the realization, verification, and continuing operational obligations of its associated SN or AN. | Gives service structure operational meaning; defines satisfaction criteria and evidence requirements without itself executing or adjudicating outcomes. Not a graph vertex. |
+| **Atomic Node (AN)** | Terminal service construct representing an obligation fulfilled through automation. | Terminal with respect to decomposition; its LC may declare service dependencies and identifies its automation binding. |
+| **Lifecycle Card (LC)** | Governs the realization, verification, and continuing operational obligations of its associated SN or AN. | Explicitly declares realization requirements; defines satisfaction criteria and evidence requirements without itself executing or adjudicating outcomes. Not a graph vertex. |
 | **Service Contract** | Machine-consumable definition of how an independently callable SN can be requested. | Defines consumption semantics, distinct from catalog publication and authorization. |
 | **Automation Registry Entry** | Maps a governed automation identity to its current implementation. | Implementation remains external to the Service Model and is not embedded in an AN. |
 
@@ -122,17 +122,17 @@ The IPERA Service Model describes enterprise infrastructure services through exp
 | Property | Applies to | Requirement |
 |---|---|---|
 | **Persistent identity** | SN, AN | A stable identity distinguishes the logical construct from its name, placement, or implementation. |
-| **Node type** | SN, AN | Distinguishes decomposable SNs from terminal ANs. |
-| **Structural dependencies** | SM-DAG, SN | Directed parent-to-subordinate edges inherently express the parent's dependencies. This is why the Service Model is a DAG. |
-| **LC-declared service dependencies** | LC | An LC may reference additional required services elsewhere in the model. These references are distinct from structural decomposition and do not make referenced services callable. |
-| **Terminality** | AN | An AN has no children or independently declared service dependencies; its associated LC identifies its automation binding. |
+| **Node type** | SN, AN | Distinguishes SNs, which may be decomposed, from ANs, which cannot be further decomposed. |
+| **Structural relationships** | SM-DAG, SN | Optional directed parent-to-subordinate edges express semantic meaning through decomposition; they do not implicitly impose realization obligations. |
+| **LC-declared service dependencies** | LC | An LC explicitly declares required service capabilities, which may be SNs or ANs anywhere in the SM-DAG. These references are distinct from structural decomposition and do not make referenced services callable. |
+| **Terminality** | AN | An AN has no decomposition children; its associated LC identifies its automation binding and may declare service dependencies. |
 | **Lifecycle association** | SN, AN, LC | Every modeled node has exactly one associated LC, and each LC belongs to one node. |
 | **Callability** | SN | Explicit property determining whether a service can be requested independently; participation in the graph does not imply callability. |
 | **Service Contract** | Callable SN | Required for independent consumption; specifies inputs, outputs/status, parameters and constraints, contract version, and invocation/interface binding. |
 | **Governance properties** | LC | May declare approval, authorization, policy, and observability requirements without assigning enforcement to IPERA. |
 | **Automation binding** | AN-associated LC | References automation by governed identity; the registry resolves its current implementation. Executable code is not embedded in an AN. |
 | **Object evolution** | SN, AN, LC, Service Contract | Definitions can evolve while preserving logical identity. Detailed versioning and compatibility requirements remain to be defined. |
-| **Model integrity** | SM-DAG and associated knowledge | Structural graph must be acyclic; references and node/LC associations must resolve; terminal paths must end in ANs with valid automation bindings. |
+| **Model integrity** | SM-DAG and associated knowledge | Structural graph must be acyclic; references and node/LC associations must resolve; ANs must have valid automation bindings. Structural leaf status alone does not establish atomicity. |
 
 ### 2.3 Service Consumption and Authority
 
@@ -178,7 +178,7 @@ The following table identifies the tooling capabilities required to implement IP
 | **Service Catalog** | • Publish governed service offerings.<br>• Expose applicable Service Contracts.<br>• Collect service-request parameters.<br>• Submit requests against a defined service-model entry point. | Does not author the service dependency model, compile SOGs, or construct execution pipelines. | ![Vetting](../images/status-vetting-blue.svg) ServiceNow Service Catalog<br>![Vetting](../images/status-vetting-blue.svg) Backstage |
 | **Service Model Repository** | • Maintain authoritative SM-DAGs and node definitions.<br>• Maintain associated Lifecycle Cards.<br>• Maintain declared service dependencies and Service Contracts.<br>• Maintain governed automation binding references.<br>• Preserve stable model identities and revision information. | Does not compile a request-specific SOG, execute automation, or become the orchestration engine. | ![Vetting](../images/status-vetting-blue.svg) ServiceNow (subject to model fit)<br>![Vetting](../images/status-vetting-blue.svg) demonstration etcd-backed repository |
 | **Version Control System (VCS)** | • Version automation and declarative implementation artifacts.<br>• Preserve artifact provenance and change history.<br>• Support review and controlled changes to artifacts.<br>• Provide resolvable artifact identities. | Does not define service composition, derive dependency order, or determine when automation executes. | ![Vetted](../images/status-vetted.svg) GitHub<br>![Vetted](../images/status-vetted.svg) GitLab<br>![Vetted](../images/status-vetted.svg) Bitbucket |
-| **Service Model Compiler (including SMV)** | • Validate service-model structural and semantic integrity.<br>• Validate Lifecycle Card associations and references.<br>• Resolve applicable service dependency closure.<br>• Resolve applicable Lifecycle Card operational obligations.<br>• Derive the deterministic, request-specific Service Object Graph (SOG).<br>• Identify invalid references and unmet realization requirements distinctly.<br>• Produce diagnostics and preserve compilation provenance. | Does not author the authoritative service model, construct engine-native workflows, execute automation, or reconcile observed infrastructure state. | ![Provisional](../images/status-provisional.svg) OpenIPERA Compiler |
+| **Service Model Compiler (including SMV)** | • Validate service-model structural and semantic integrity.<br>• Validate Lifecycle Card associations and references.<br>• Resolve applicable service dependency closure.<br>• Resolve applicable Lifecycle Card operational obligations.<br>• Derive the deterministic, request-specific Service Object Graph (SOG).<br>• Identify missing modeled service capabilities as actionable knowledge gaps and distinguish them from other invalid references and unmet realization requirements.<br>• Produce diagnostics and preserve compilation provenance. | Does not author the authoritative service model, construct engine-native workflows, execute automation, or reconcile observed infrastructure state. | ![Provisional](../images/status-provisional.svg) OpenIPERA Compiler |
 | **CI/CD Platform** | • Validate automation and platform implementation artifacts.<br>• Test implementation artifacts.<br>• Package and publish qualified artifacts.<br>• Promote approved implementations.<br>• Enforce engineering quality gates. | Does not own the service model, compile request-specific SOGs, or serve as the runtime service orchestrator. | ![Vetted](../images/status-vetted.svg) GitHub Actions<br>![Vetted](../images/status-vetted.svg) GitLab CI/CD<br>![Vetted](../images/status-vetted.svg) Jenkins<br>![Vetted](../images/status-vetted.svg) Tekton |
 | **DAG Orchestrator** | • Consume the compiled SOG.<br>• Construct an engine-native executable pipeline.<br>• Preserve compiled dependency and obligation semantics.<br>• Coordinate execution progress, failures, and outcomes.<br>• Report realization execution status and results. | Does not independently rediscover or redefine service composition, alter the SOG's dependency semantics, or own domain automation. | ![Provisional](../images/status-provisional.svg) Apache Airflow<br>![Provisional](../images/status-provisional.svg) Argo<br>![Vetting](../images/status-vetting-blue.svg) Spacelift (integration fit to be verified) |
 | **Automation Execution Capability** | • Accept resolved automation bindings and execution context.<br>• Invoke automation implementations against target control planes.<br>• Return execution status and outputs.<br>• Produce execution evidence. | Does not determine service composition, compile SOGs, or independently construct the end-to-end realization plan. | ![Vetted](../images/status-vetted.svg) Ansible/AAP<br>![Vetted](../images/status-vetted.svg) Terraform/OpenTofu<br>![Vetting](../images/status-vetting-blue.svg) Spacelift execution facilities<br>![Vetted](../images/status-vetted.svg) Python<br>![Vetted](../images/status-vetted.svg) PowerShell |
@@ -250,13 +250,13 @@ The compiler exposes two conceptual operations:
 
 **Automation-binding boundary:** The SMV validates the structural and semantic integrity of automation bindings declared by Atomic Nodes, including required Lifecycle Card fields, identifier format, and any required authoritative registry relationship. It does **not** resolve, inspect, or verify the existence, availability, correctness, or executability of the referenced automation code or artifacts. Those checks belong to subsequent realization stages. **Model validity does not establish implementation availability or execution success.**
 
-The SMV enforces published service-model rules but neither authors nor relaxes them. It does not approve changes, orchestrate workflows, execute automation, or silently repair invalid input. The compiler must distinguish **invalid model references** from **validly modeled but unavailable or unimplemented capabilities**, reporting the latter as realization gaps rather than silently treating them as implemented.
+The SMV validates model integrity and performs knowledge gap analysis: a required LC service capability absent from the SM-DAG is reported as Needs Development, and prevents successful validation of the affected service closure. Captured capabilities not required by an LC are not inherently gaps. The SMV enforces published service-model rules but neither authors nor relaxes them. It does not approve changes, orchestrate workflows, execute automation, or silently repair invalid input. The compiler must distinguish **invalid model references** from **validly modeled but unavailable or unimplemented capabilities**, reporting the latter as realization gaps rather than silently treating them as implemented.
 
 ### 4.2 Stage 2 — Service Object Graph (SOG) Generation
 
 **Stage 2 transforms the validated, request-specific service dependency closure into a Service Object Graph (SOG).** It consumes the same authoritative SM-DAG snapshot and associated Lifecycle Cards that passed Stage 1; it does not independently redefine service composition or repeat model validation.
 
-The compiler resolves both structural SM-DAG dependencies and additional service dependencies declared by Lifecycle Cards. It derives the **complete set of obligations necessary to operationalize the requested service**, not merely the provisioning sequence. These obligations include realization, governance, operational readiness, monitoring, metrics, verification, and continuing assurance where required by the applicable Service Contracts, Lifecycle Cards, and policies.
+The compiler resolves explicitly declared LC service dependencies and applicable realization obligations for the requested service outcome. Structural decomposition does not implicitly introduce realization obligations into the SOG. It derives the **complete set of obligations necessary to operationalize the requested service**, not merely the provisioning sequence. These obligations include realization, governance, operational readiness, monitoring, metrics, verification, and continuing assurance where required by the applicable Service Contracts, Lifecycle Cards, and policies.
 
 The resulting SOG MUST:
 
@@ -323,7 +323,7 @@ AUTOMATION      |            Governed Automation Binding
                                      AUTOMATION DOMAIN
 ```
 
-**North–south** edges express structural decomposition of Service Nodes into subordinate SNs and terminal ANs. **East–west** associations connect nodes to their Lifecycle Cards and associated service knowledge. Every SN and AN has its own LC; only the representative **Create VM (AN)** is traced through the automation boundary in this diagram.
+**North–south** edges express optional structural decomposition of Service Nodes into subordinate SNs and ANs, capturing semantic meaning rather than prescribing realization. **East–west** associations connect nodes to their Lifecycle Cards and associated service knowledge. Every SN and AN has its own LC; only the representative **Create VM (AN)** is traced through the automation boundary in this diagram.
 
 **The AN Lifecycle Card is a specialized LC.** Unlike an SN's LC, it declares the governed automation binding for a terminal service obligation. Its placement *on* the boundary expresses its interface role, not a transfer of metadata ownership: the AN and its LC remain authoritative Service Model constructs.
 
@@ -366,8 +366,8 @@ Invoking a callable SN submits a request under its Service Contract. It does not
 
 1. **The SM-DAG is authoritative and exists independently of service requests.**
    - No other IPERA component may define, modify, or supersede its service composition or dependencies.
-2. **The SM-DAG defines service-realization obligations; it does not guarantee successful realization.**
-3. **Service decomposition terminates at Atomic Nodes (ANs).**
+2. **The SM-DAG captures semantic service knowledge; LCs explicitly declare service-realization obligations. Neither guarantees successful realization.**
+3. **Service decomposition is optional; Atomic Nodes (ANs) cannot be further decomposed.**
 4. **Every SN and AN has an associated Lifecycle Card (LC).**
 5. **LCs govern realization, verification, and continuing operational obligations, including acceptance criteria and required evidence.**
 6. **AN Lifecycle Cards declare governed automation bindings; executable code remains external.**
