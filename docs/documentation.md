@@ -15,7 +15,7 @@ Begin with [Document 05 — Compilation](#document-05) for architectural respons
 
 </div>
 
-The numbered documents retain their original identities and reading sequence. Previous and next navigation follows 01–10; the groups below distinguish architectural specifications from reference and supporting materials, including aspirational capabilities.
+The numbered documents retain their original identities and reading sequence. Previous and next navigation follows 01–11; the groups below distinguish architectural specifications from reference and supporting materials, including aspirational capabilities.
 
 {% include reference-library.html %}
 
