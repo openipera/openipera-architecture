@@ -21,25 +21,40 @@
     "lc_id": "lc-compute"
   },
   {
-    "lc_id": "lc-virtual-machine"
-  },
-  {
-    "lc_id": "lc-an-vcpu"
-  },
-  {
-    "lc_id": "lc-an-vmemory"
-  },
-  {
-    "lc_id": "lc-destination"
-  },
-  {
     "lc_id": "lc-create-vm"
   },
   {
     "lc_id": "lc-delete-vm"
   },
   {
-    "lc_id": "lc-special-services"
+    "lc_id": "lc-configure-vm"
+  },
+  {
+    "lc_id": "lc-configure-vcpu"
+  },
+  {
+    "lc_id": "lc-an-increase-vcpu"
+  },
+  {
+    "lc_id": "lc-an-decrease-vcpu"
+  },
+  {
+    "lc_id": "lc-configure-vmemory"
+  },
+  {
+    "lc_id": "lc-an-increase-vmemory"
+  },
+  {
+    "lc_id": "lc-an-decrease-vmemory"
+  },
+  {
+    "lc_id": "lc-power-management"
+  },
+  {
+    "lc_id": "lc-an-start-vm"
+  },
+  {
+    "lc_id": "lc-an-stop-vm"
   },
   {
     "lc_id": "lc-storage"
@@ -51,10 +66,22 @@
     "lc_id": "lc-virtual-volume"
   },
   {
-    "lc_id": "lc-volume-size"
+    "lc_id": "lc-an-create-volume"
   },
   {
-    "lc_id": "lc-volume-type"
+    "lc_id": "lc-an-delete-volume"
+  },
+  {
+    "lc_id": "lc-an-expand-volume"
+  },
+  {
+    "lc_id": "lc-volume-attachment"
+  },
+  {
+    "lc_id": "lc-an-attach-volume"
+  },
+  {
+    "lc_id": "lc-an-detach-volume"
   },
   {
     "lc_id": "lc-network"
@@ -63,13 +90,28 @@
     "lc_id": "lc-vnetwork"
   },
   {
+    "lc_id": "lc-network-attachment"
+  },
+  {
+    "lc_id": "lc-an-attach-vnetwork"
+  },
+  {
+    "lc_id": "lc-an-detach-vnetwork"
+  },
+  {
     "lc_id": "lc-operating-system"
   },
   {
     "lc_id": "lc-windows"
   },
   {
+    "lc_id": "lc-an-install-windows"
+  },
+  {
     "lc_id": "lc-linux"
+  },
+  {
+    "lc_id": "lc-an-install-linux"
   },
   {
     "lc_id": "lc-dns"

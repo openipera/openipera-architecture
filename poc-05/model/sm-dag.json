@@ -43,46 +43,76 @@
       "lc_id": "lc-compute"
     },
     {
-      "node_id": "virtual-machine",
-      "name": "Virtual Machine",
-      "node_type": "service",
-      "lc_id": "lc-virtual-machine"
-    },
-    {
-      "node_id": "an-vcpu",
-      "name": "vCPU",
-      "node_type": "atomic",
-      "lc_id": "lc-an-vcpu"
-    },
-    {
-      "node_id": "an-vmemory",
-      "name": "vMemory",
-      "node_type": "atomic",
-      "lc_id": "lc-an-vmemory"
-    },
-    {
-      "node_id": "destination",
-      "name": "Destination",
-      "node_type": "service",
-      "lc_id": "lc-destination"
-    },
-    {
       "node_id": "create-vm",
       "name": "Create VM",
-      "node_type": "service",
+      "node_type": "atomic",
       "lc_id": "lc-create-vm"
     },
     {
       "node_id": "delete-vm",
       "name": "Delete VM",
-      "node_type": "service",
+      "node_type": "atomic",
       "lc_id": "lc-delete-vm"
     },
     {
-      "node_id": "special-services",
-      "name": "Special Services",
+      "node_id": "configure-vm",
+      "name": "Configure VM",
       "node_type": "service",
-      "lc_id": "lc-special-services"
+      "lc_id": "lc-configure-vm"
+    },
+    {
+      "node_id": "configure-vcpu",
+      "name": "Configure vCPU",
+      "node_type": "service",
+      "lc_id": "lc-configure-vcpu"
+    },
+    {
+      "node_id": "an-increase-vcpu",
+      "name": "Increase vCPU",
+      "node_type": "atomic",
+      "lc_id": "lc-an-increase-vcpu"
+    },
+    {
+      "node_id": "an-decrease-vcpu",
+      "name": "Decrease vCPU",
+      "node_type": "atomic",
+      "lc_id": "lc-an-decrease-vcpu"
+    },
+    {
+      "node_id": "configure-vmemory",
+      "name": "Configure vMemory",
+      "node_type": "service",
+      "lc_id": "lc-configure-vmemory"
+    },
+    {
+      "node_id": "an-increase-vmemory",
+      "name": "Increase vMemory",
+      "node_type": "atomic",
+      "lc_id": "lc-an-increase-vmemory"
+    },
+    {
+      "node_id": "an-decrease-vmemory",
+      "name": "Decrease vMemory",
+      "node_type": "atomic",
+      "lc_id": "lc-an-decrease-vmemory"
+    },
+    {
+      "node_id": "power-management",
+      "name": "Power Management",
+      "node_type": "service",
+      "lc_id": "lc-power-management"
+    },
+    {
+      "node_id": "an-start-vm",
+      "name": "Start VM",
+      "node_type": "atomic",
+      "lc_id": "lc-an-start-vm"
+    },
+    {
+      "node_id": "an-stop-vm",
+      "name": "Stop VM",
+      "node_type": "atomic",
+      "lc_id": "lc-an-stop-vm"
     },
     {
       "node_id": "storage",
@@ -103,16 +133,40 @@
       "lc_id": "lc-virtual-volume"
     },
     {
-      "node_id": "volume-size",
-      "name": "Volume Size",
-      "node_type": "service",
-      "lc_id": "lc-volume-size"
+      "node_id": "an-create-volume",
+      "name": "Create Volume",
+      "node_type": "atomic",
+      "lc_id": "lc-an-create-volume"
     },
     {
-      "node_id": "volume-type",
-      "name": "Volume Type",
+      "node_id": "an-delete-volume",
+      "name": "Delete Volume",
+      "node_type": "atomic",
+      "lc_id": "lc-an-delete-volume"
+    },
+    {
+      "node_id": "an-expand-volume",
+      "name": "Expand Volume",
+      "node_type": "atomic",
+      "lc_id": "lc-an-expand-volume"
+    },
+    {
+      "node_id": "volume-attachment",
+      "name": "Volume Attachment",
       "node_type": "service",
-      "lc_id": "lc-volume-type"
+      "lc_id": "lc-volume-attachment"
+    },
+    {
+      "node_id": "an-attach-volume",
+      "name": "Attach Volume",
+      "node_type": "atomic",
+      "lc_id": "lc-an-attach-volume"
+    },
+    {
+      "node_id": "an-detach-volume",
+      "name": "Detach Volume",
+      "node_type": "atomic",
+      "lc_id": "lc-an-detach-volume"
     },
     {
       "node_id": "network",
@@ -127,6 +181,24 @@
       "lc_id": "lc-vnetwork"
     },
     {
+      "node_id": "network-attachment",
+      "name": "Network Attachment",
+      "node_type": "service",
+      "lc_id": "lc-network-attachment"
+    },
+    {
+      "node_id": "an-attach-vnetwork",
+      "name": "Attach vNetwork",
+      "node_type": "atomic",
+      "lc_id": "lc-an-attach-vnetwork"
+    },
+    {
+      "node_id": "an-detach-vnetwork",
+      "name": "Detach vNetwork",
+      "node_type": "atomic",
+      "lc_id": "lc-an-detach-vnetwork"
+    },
+    {
       "node_id": "operating-system",
       "name": "Operating System",
       "node_type": "service",
@@ -139,10 +211,22 @@
       "lc_id": "lc-windows"
     },
     {
+      "node_id": "an-install-windows",
+      "name": "Install Windows",
+      "node_type": "atomic",
+      "lc_id": "lc-an-install-windows"
+    },
+    {
       "node_id": "linux",
       "name": "Linux",
       "node_type": "service",
       "lc_id": "lc-linux"
+    },
+    {
+      "node_id": "an-install-linux",
+      "name": "Install Linux",
+      "node_type": "atomic",
+      "lc_id": "lc-an-install-linux"
     },
     {
       "node_id": "dns",
@@ -196,22 +280,6 @@
   "decomposition": [
     [
       "compute",
-      "virtual-machine"
-    ],
-    [
-      "virtual-machine",
-      "an-vcpu"
-    ],
-    [
-      "virtual-machine",
-      "an-vmemory"
-    ],
-    [
-      "virtual-machine",
-      "destination"
-    ],
-    [
-      "compute",
       "create-vm"
     ],
     [
@@ -220,7 +288,43 @@
     ],
     [
       "compute",
-      "special-services"
+      "configure-vm"
+    ],
+    [
+      "configure-vm",
+      "configure-vcpu"
+    ],
+    [
+      "configure-vcpu",
+      "an-increase-vcpu"
+    ],
+    [
+      "configure-vcpu",
+      "an-decrease-vcpu"
+    ],
+    [
+      "configure-vm",
+      "configure-vmemory"
+    ],
+    [
+      "configure-vmemory",
+      "an-increase-vmemory"
+    ],
+    [
+      "configure-vmemory",
+      "an-decrease-vmemory"
+    ],
+    [
+      "compute",
+      "power-management"
+    ],
+    [
+      "power-management",
+      "an-start-vm"
+    ],
+    [
+      "power-management",
+      "an-stop-vm"
     ],
     [
       "storage",
@@ -232,23 +336,59 @@
     ],
     [
       "virtual-volume",
-      "volume-size"
+      "an-create-volume"
     ],
     [
       "virtual-volume",
-      "volume-type"
+      "an-delete-volume"
+    ],
+    [
+      "virtual-volume",
+      "an-expand-volume"
+    ],
+    [
+      "virtual-volume",
+      "volume-attachment"
+    ],
+    [
+      "volume-attachment",
+      "an-attach-volume"
+    ],
+    [
+      "volume-attachment",
+      "an-detach-volume"
     ],
     [
       "network",
       "vnetwork"
     ],
     [
+      "vnetwork",
+      "network-attachment"
+    ],
+    [
+      "network-attachment",
+      "an-attach-vnetwork"
+    ],
+    [
+      "network-attachment",
+      "an-detach-vnetwork"
+    ],
+    [
       "operating-system",
       "windows"
     ],
     [
+      "windows",
+      "an-install-windows"
+    ],
+    [
       "operating-system",
       "linux"
+    ],
+    [
+      "linux",
+      "an-install-linux"
     ],
     [
       "dns",

@@ -24,12 +24,15 @@ here in place of the earlier POCs' completed LC records. The new
 `scenarios/`, `authoring/` and `engineering/` directories hold this POC's
 design inputs and review material. The intent array is a POC-local format.
 
-The model has 32 nodes (24 SNs, 8 ANs), 20 decomposition edges and 32
+The model has 46 nodes (23 SNs, 23 ANs), 34 decomposition edges and 46
 stubs. Compute, Storage, Network, Operating System, DNS and IPAM are
 separate hierarchies. The six consumer-facing SNs are isolated in the
 decomposition graph. Their labels identify intended entry points. Callable
 service contracts remain to be defined. DHCP, NTP, PKI and all operational
 DAGs are deferred.
+
+See the [complete model and revision summary](engineering/model-review.md)
+for the hierarchy, identity changes, assumptions and open decisions.
 
 ## Architecture and review decisions
 
@@ -40,17 +43,7 @@ Use the published architecture for authoring and validation:
 [05 Compilation Architecture](../docs/documentation/05_IPERA_SERVICE_MODEL_COMPILATION_ARCHITECTURE.md)
 and [06 Deterministic Realization](../docs/documentation/06_IPERA_DETERMINISTIC_SERVICE_REALIZATION.md).
 
-- Review provisional leaf SNs Destination, Create VM, Delete VM, Special
-  Services, Volume Size, Volume Type, vNetwork, Windows and Linux. Establish
-  their functional boundaries and determine whether any are parameters or
-  constraints, need decomposition, or warrant an AN classification.
-- Confirm functional atomicity and capability boundaries for the eight modeled
-  ANs before any binding work. The stub set leaves LC dependencies, obligations
-  and bindings unauthored.
-- Resolve or record the interpretation of Document 02's AN terminality
-  language alongside the LC dependency rules in Documents 03–05. Review the
-  LC-only consumer entry point hypothesis against the full closure and
-  terminal-path requirements before treating it as conformant.
-- Approve the frozen input revision, consumer contract scope and independent
-  authoring protocol before any Copilot submission. Review realization gaps
-  and automation coverage after independent LC authoring.
+- Approve the model, define the consumer contracts and establish an independent
+  automation registry before freezing the authoring inputs. Review the prompt
+  and output schema before submission. Supply registry information in the
+  separate binding phase.
