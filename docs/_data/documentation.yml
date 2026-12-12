@@ -34,3 +34,7 @@
   label: "ASCII Reference"
   description: "Approved textual representations of architectural constructs."
   category: supporting
+"10":
+  label: "Service Model Advisor"
+  description: "Aspirational AI-assisted improvement of enterprise service knowledge."
+  category: supporting
