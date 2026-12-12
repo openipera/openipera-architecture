@@ -38,3 +38,7 @@
   label: "Service Model Advisor"
   description: "Aspirational AI-assisted improvement of enterprise service knowledge."
   category: supporting
+"11":
+  label: "Service Model Builder"
+  description: "Future human and programmatic authoring of enterprise service knowledge."
+  category: supporting

@@ -20,6 +20,7 @@ This is the canonical terminology reference for the OpenIPE architecture reposit
 | **OpenIPE** | Open Infrastructure Platform Engineering | Project and repository umbrella for the open architecture effort. |
 | **OpenIPERA** | Open Infrastructure Platform Engineering Reference Architecture | Open implementation of the IPERA concepts, including model validation and SOG compilation; **not** an execution engine. |
 | **SMA** | Service Model Advisor | Aspirational AI-assisted capability that uses IPERA Observability to analyze service knowledge and its historical utilization and recommend improvements to semantic richness, completeness, and operational fidelity. Authority remains with designated authors and SMEs. |
+| **SMB** | Service Model Builder | Aspirational authoring capability for capturing, organizing, maintaining, and evolving the SM-DAG without requiring manual serialization; preserves node identity and companion Lifecycle Card creation. |
 | **SM-DAG** | Service Model Directed Acyclic Graph | Authoritative service-decomposition/dependency graph; source input to validation and compilation, **not** an executable workflow. |
 | **SMV** | Service Model Validator | Independently callable validator whose results are consumed by the compiler; supports `OBJECT`, `SERVICE` (dependency closure), and `ALL` validation scopes. |
 | **SN** | Service Node | Nonterminal modeled service that decomposes into subordinate service or atomic nodes. |
