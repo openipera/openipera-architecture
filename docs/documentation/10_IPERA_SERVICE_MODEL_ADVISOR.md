@@ -24,6 +24,41 @@ The SM-DAG is meaningful to both humans and machines. Thoughtful functional deco
 
 For example, an enterprise may represent Increase vCPU and Decrease vCPU as separate Atomic Nodes. Introducing a Configure vCPU Service Node can explicitly express the relationship between these capabilities. A Configure VM Service Node could in turn encompass Configure vCPU and Configure vMemory.
 
+**A. Flat representation of atomic capabilities**
+
+```text
+Increase vCPU    (AN)
+Decrease vCPU    (AN)
+Increase vMemory (AN)
+Decrease vMemory (AN)
+```
+
+**B. Functional decomposition**
+
+```text
+Configure vCPU (SN)
+├── Increase vCPU (AN)
+└── Decrease vCPU (AN)
+
+Configure vMemory (SN)
+├── Increase vMemory (AN)
+└── Decrease vMemory (AN)
+```
+
+**C. Richer representation of service knowledge**
+
+```text
+Configure VM (SN)
+├── Configure vCPU (SN)
+│   ├── Increase vCPU (AN)
+│   └── Decrease vCPU (AN)
+└── Configure vMemory (SN)
+    ├── Increase vMemory (AN)
+    └── Decrease vMemory (AN)
+```
+
+All three representations expose the same four atomic capabilities. Each successive representation captures additional knowledge about how IT Operations understands those capabilities and their functional relationships. This is the kind of semantic enrichment the SMA could identify and recommend.
+
 Such abstractions can improve human understanding, capability discovery, and reuse. They are not mandatory merely because the Advisor recommends them. The example illustrates semantic enrichment, not execution sequencing or a change to compilation semantics. Proposed changes must be assessed against the applicable authoring and compilation rules.
 
 ## 3. Observability as an evidence source
