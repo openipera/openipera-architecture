@@ -1,0 +1,446 @@
+[
+  {
+    "lc_id": "lc-provision-windows-vm",
+    "node_id": "provision-windows-vm",
+    "service_dependencies": [
+      "obtain-change-approval",
+      "create-vm",
+      "an-attach-vnetwork",
+      "an-allocate-ipv4-address",
+      "customize-guest-os",
+      "generalize-windows-guest",
+      "activate-windows-license",
+      "an-create-a-record",
+      "create-ptr-record",
+      "an-create-cname-record",
+      "join-directory-domain",
+      "register-cmdb-ci",
+      "enroll-monitoring",
+      "enroll-backup",
+      "enroll-endpoint-security",
+      "apply-patch-baseline",
+      "apply-hardening-baseline",
+      "an-start-vm",
+      "close-change-request"
+    ],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-provision-linux-vm",
+    "node_id": "provision-linux-vm",
+    "service_dependencies": [
+      "obtain-change-approval",
+      "create-vm",
+      "an-attach-vnetwork",
+      "an-allocate-ipv4-address",
+      "customize-guest-os",
+      "register-linux-subscription",
+      "an-create-a-record",
+      "create-ptr-record",
+      "an-create-cname-record",
+      "join-directory-domain",
+      "register-cmdb-ci",
+      "enroll-monitoring",
+      "enroll-backup",
+      "enroll-endpoint-security",
+      "apply-patch-baseline",
+      "apply-hardening-baseline",
+      "an-start-vm",
+      "close-change-request"
+    ],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-add-compute-resources",
+    "node_id": "add-compute-resources",
+    "service_dependencies": [
+      "obtain-change-approval",
+      "read-cmdb-ci-state",
+      "an-increase-vcpu",
+      "an-increase-vmemory",
+      "suppress-monitoring-alerts",
+      "validate-license-compliance",
+      "an-start-vm",
+      "update-cmdb-ci",
+      "close-change-request"
+    ],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-remove-compute-resources",
+    "node_id": "remove-compute-resources",
+    "service_dependencies": [
+      "obtain-change-approval",
+      "read-cmdb-ci-state",
+      "an-decrease-vcpu",
+      "an-decrease-vmemory",
+      "suppress-monitoring-alerts",
+      "validate-license-compliance",
+      "an-start-vm",
+      "update-cmdb-ci",
+      "close-change-request"
+    ],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-expand-storage",
+    "node_id": "expand-storage",
+    "service_dependencies": [
+      "obtain-change-approval",
+      "read-cmdb-ci-state",
+      "an-expand-volume",
+      "expand-system-disk",
+      "extend-guest-filesystem",
+      "update-cmdb-ci",
+      "close-change-request"
+    ],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-decommission-vm",
+    "node_id": "decommission-vm",
+    "service_dependencies": [
+      "obtain-change-approval",
+      "determine-retention-obligation",
+      "read-cmdb-ci-state",
+      "an-stop-vm",
+      "perform-final-backup",
+      "delete-vm",
+      "an-delete-volume",
+      "an-release-ipv4-address",
+      "an-delete-a-record",
+      "delete-ptr-record",
+      "an-delete-cname-record",
+      "remove-directory-computer-object",
+      "release-os-license",
+      "unenroll-monitoring",
+      "unenroll-backup",
+      "unenroll-endpoint-security",
+      "retire-cmdb-ci",
+      "close-change-request"
+    ],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-compute",
+    "node_id": "compute",
+    "service_dependencies": [],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-create-vm",
+    "node_id": "create-vm",
+    "service_dependencies": [
+      "select-vm-template",
+      "validate-compute-capacity",
+      "validate-storage-capacity"
+    ],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-delete-vm",
+    "node_id": "delete-vm",
+    "service_dependencies": [
+      "an-stop-vm"
+    ],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-configure-vm",
+    "node_id": "configure-vm",
+    "service_dependencies": [],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-configure-vcpu",
+    "node_id": "configure-vcpu",
+    "service_dependencies": [],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-an-increase-vcpu",
+    "node_id": "an-increase-vcpu",
+    "service_dependencies": [
+      "validate-compute-capacity"
+    ],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-an-decrease-vcpu",
+    "node_id": "an-decrease-vcpu",
+    "service_dependencies": [],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-configure-vmemory",
+    "node_id": "configure-vmemory",
+    "service_dependencies": [],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-an-increase-vmemory",
+    "node_id": "an-increase-vmemory",
+    "service_dependencies": [
+      "an-stop-vm",
+      "validate-compute-capacity"
+    ],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-an-decrease-vmemory",
+    "node_id": "an-decrease-vmemory",
+    "service_dependencies": [
+      "an-stop-vm"
+    ],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-power-management",
+    "node_id": "power-management",
+    "service_dependencies": [],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-an-start-vm",
+    "node_id": "an-start-vm",
+    "service_dependencies": [],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-an-stop-vm",
+    "node_id": "an-stop-vm",
+    "service_dependencies": [],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-storage",
+    "node_id": "storage",
+    "service_dependencies": [],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-vstorage",
+    "node_id": "vstorage",
+    "service_dependencies": [],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-virtual-volume",
+    "node_id": "virtual-volume",
+    "service_dependencies": [],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-an-create-volume",
+    "node_id": "an-create-volume",
+    "service_dependencies": [
+      "validate-storage-capacity"
+    ],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-an-delete-volume",
+    "node_id": "an-delete-volume",
+    "service_dependencies": [
+      "an-detach-volume"
+    ],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-an-expand-volume",
+    "node_id": "an-expand-volume",
+    "service_dependencies": [
+      "validate-storage-capacity"
+    ],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-volume-attachment",
+    "node_id": "volume-attachment",
+    "service_dependencies": [],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-an-attach-volume",
+    "node_id": "an-attach-volume",
+    "service_dependencies": [
+      "an-create-volume"
+    ],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-an-detach-volume",
+    "node_id": "an-detach-volume",
+    "service_dependencies": [
+      "unmount-guest-filesystem"
+    ],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-network",
+    "node_id": "network",
+    "service_dependencies": [],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-vnetwork",
+    "node_id": "vnetwork",
+    "service_dependencies": [],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-network-attachment",
+    "node_id": "network-attachment",
+    "service_dependencies": [],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-an-attach-vnetwork",
+    "node_id": "an-attach-vnetwork",
+    "service_dependencies": [
+      "select-vnetwork-segment"
+    ],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-an-detach-vnetwork",
+    "node_id": "an-detach-vnetwork",
+    "service_dependencies": [],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-operating-system",
+    "node_id": "operating-system",
+    "service_dependencies": [],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-windows",
+    "node_id": "windows",
+    "service_dependencies": [],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-an-install-windows",
+    "node_id": "an-install-windows",
+    "service_dependencies": [
+      "create-vm"
+    ],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-linux",
+    "node_id": "linux",
+    "service_dependencies": [],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-an-install-linux",
+    "node_id": "an-install-linux",
+    "service_dependencies": [
+      "create-vm"
+    ],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-dns",
+    "node_id": "dns",
+    "service_dependencies": [],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-an-create-a-record",
+    "node_id": "an-create-a-record",
+    "service_dependencies": [
+      "an-allocate-ipv4-address"
+    ],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-an-delete-a-record",
+    "node_id": "an-delete-a-record",
+    "service_dependencies": [],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-an-create-cname-record",
+    "node_id": "an-create-cname-record",
+    "service_dependencies": [],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-an-delete-cname-record",
+    "node_id": "an-delete-cname-record",
+    "service_dependencies": [],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-ipam",
+    "node_id": "ipam",
+    "service_dependencies": [],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-an-allocate-ipv4-address",
+    "node_id": "an-allocate-ipv4-address",
+    "service_dependencies": [
+      "select-vnetwork-segment"
+    ],
+    "automation_name": null,
+    "automation_id": null
+  },
+  {
+    "lc_id": "lc-an-release-ipv4-address",
+    "node_id": "an-release-ipv4-address",
+    "service_dependencies": [
+      "an-delete-a-record",
+      "delete-ptr-record"
+    ],
+    "automation_name": null,
+    "automation_id": null
+  }
+]
